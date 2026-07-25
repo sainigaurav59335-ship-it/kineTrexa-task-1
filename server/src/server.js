@@ -12,7 +12,13 @@ const paymentRoutes = require('./routes/paymentRoutes');
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5173",          // Local React app
+    "https://kine-trexa-task-1.vercel.app" // Your Vercel frontend
+  ],
+  credentials: true
+}));
 app.use(express.json());
 
 // Dev logging middleware
