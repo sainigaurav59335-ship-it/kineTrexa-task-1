@@ -199,7 +199,7 @@ const OrderTracking = () => {
                   <div className="h-px bg-gray-200 my-2"></div>
                   <div className="flex justify-between text-base font-bold text-gray-900">
                     <span>Total Charged</span>
-                    <span>${order.totalAmount.toFixed(2)}</span>
+                    <span>₹{Math.round(order.totalAmount * 85)}</span>
                   </div>
                 </div>
               </div>
@@ -216,11 +216,11 @@ const OrderTracking = () => {
                     <div>
                       <p className="font-bold text-gray-800">{item.name}</p>
                       <p className="text-xs text-gray-400 mt-0.5">
-                        Qty: {item.quantity} x ${item.price.toFixed(2)}
+                        Qty: {item.quantity} x ₹{Math.round(item.price * 85)}
                       </p>
                     </div>
                     <span className="font-bold text-gray-900">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      ₹{Math.round(item.price * item.quantity * 85)}
                     </span>
                   </div>
                 ))}

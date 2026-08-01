@@ -192,7 +192,7 @@ const RestaurantDetail = () => {
                                 {item.name}
                               </h3>
                               <span className="font-bold text-gray-900 text-sm sm:text-base shrink-0">
-                                ${item.price.toFixed(2)}
+                                ₹{Math.round(item.price * 85)}
                               </span>
                             </div>
                             <p className="text-xs sm:text-sm text-gray-500 line-clamp-2">

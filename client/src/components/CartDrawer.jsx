@@ -92,7 +92,7 @@ const CartDrawer = () => {
                         {item.name}
                       </h4>
                       <p className="text-sm text-primary-600 font-medium mt-1">
-                        ${item.price.toFixed(2)}
+                        ₹{Math.round(item.price * 85)}
                       </p>
                     </div>
 
@@ -137,11 +137,11 @@ const CartDrawer = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm text-gray-500">
                   <span>Subtotal</span>
-                  <span>${subtotal.toFixed(2)}</span>
+                  <span>₹{Math.round(subtotal * 85)}</span>
                 </div>
                 <div className="flex justify-between text-sm text-gray-500">
                   <span>Sales Tax (8%)</span>
-                  <span>${tax.toFixed(2)}</span>
+                  <span>₹{Math.round(tax * 85)}</span>
                 </div>
                 <div className="flex justify-between text-sm text-gray-500">
                   <span>Delivery Fee</span>
@@ -149,19 +149,19 @@ const CartDrawer = () => {
                     {deliveryFee === 0 ? (
                       <span className="text-green-600 font-medium">Free</span>
                     ) : (
-                      `$${deliveryFee.toFixed(2)}`
+                      `₹${Math.round(deliveryFee * 85)}`
                     )}
                   </span>
                 </div>
                 {deliveryFee > 0 && (
                   <p className="text-[10px] text-gray-400">
-                    Add ${(30 - subtotal).toFixed(2)} more for Free Delivery!
+                    Add ₹{Math.round((30 - subtotal) * 85)} more for Free Delivery!
                   </p>
                 )}
                 <div className="h-px bg-gray-200 my-2"></div>
                 <div className="flex justify-between text-base font-bold text-gray-900">
                   <span>Total Amount</span>
-                  <span>${total.toFixed(2)}</span>
+                  <span>₹{Math.round(total * 85)}</span>
                 </div>
               </div>
 

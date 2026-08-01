@@ -320,7 +320,7 @@ const AdminDashboard = () => {
                     </div>
                     <div>
                       <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total Revenue</p>
-                      <h3 className="text-2xl font-black text-gray-900 mt-1">${analytics.totalRevenue.toFixed(2)}</h3>
+                      <h3 className="text-2xl font-black text-gray-900 mt-1">₹{Math.round(analytics.totalRevenue * 85)}</h3>
                     </div>
                   </div>
                   <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-xs flex items-center gap-5">
@@ -339,7 +339,7 @@ const AdminDashboard = () => {
                     <div>
                       <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Average Order</p>
                       <h3 className="text-2xl font-black text-gray-900 mt-1">
-                        ${analytics.totalOrders > 0 ? (analytics.totalRevenue / analytics.totalOrders).toFixed(2) : '0.00'}
+                        ₹{analytics.totalOrders > 0 ? Math.round((analytics.totalRevenue / analytics.totalOrders) * 85) : 0}
                       </h3>
                     </div>
                   </div>
@@ -359,7 +359,7 @@ const AdminDashboard = () => {
                             <span className="font-semibold text-gray-800">{item.name}</span>
                             <span className="text-gray-400 text-xs ml-2">({item.quantity} sold)</span>
                           </div>
-                          <span className="font-bold text-gray-900">${item.revenue.toFixed(2)}</span>
+                          <span className="font-bold text-gray-900">₹{Math.round(item.revenue * 85)}</span>
                         </div>
                       ))}
                       {analytics.popularItems.length === 0 && (
@@ -427,7 +427,7 @@ const AdminDashboard = () => {
                             {order.restaurantId?.name}
                           </td>
                           <td className="py-4 px-6 font-bold text-primary-650">
-                            ${order.totalAmount.toFixed(2)}
+                            ₹{Math.round(order.totalAmount * 85)}
                           </td>
                           <td className="py-4 px-6">
                             <span
@@ -584,7 +584,7 @@ const AdminDashboard = () => {
                                     {item.name}
                                   </h4>
                                   <span className="font-bold text-xs sm:text-sm text-gray-800 shrink-0">
-                                    ${item.price.toFixed(2)}
+                                    ₹{Math.round(item.price * 85)}
                                   </span>
                                 </div>
                                 <p className="text-[10px] text-gray-400 uppercase font-semibold tracking-wider mt-0.5">
@@ -728,7 +728,7 @@ const AdminDashboard = () => {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Price ($)</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Price (₹)</label>
                       <input
                         type="number"
                         step="0.01"

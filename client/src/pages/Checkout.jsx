@@ -177,11 +177,11 @@ const Checkout = () => {
                         {item.name}
                       </p>
                       <p className="text-xs text-gray-400 mt-0.5">
-                        Qty: {item.quantity} x ${item.price.toFixed(2)}
+                        Qty: {item.quantity} x ₹{Math.round(item.price * 85)}
                       </p>
                     </div>
                     <span className="text-sm font-bold text-gray-900 shrink-0">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      ₹{Math.round(item.price * item.quantity * 85)}
                     </span>
                   </div>
                 ))}
@@ -192,11 +192,11 @@ const Checkout = () => {
               <div className="space-y-2 text-sm text-gray-500">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
-                  <span className="text-gray-800">${subtotal.toFixed(2)}</span>
+                  <span className="text-gray-800">₹{Math.round(subtotal * 85)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Tax (8%)</span>
-                  <span className="text-gray-800">${tax.toFixed(2)}</span>
+                  <span className="text-gray-800">₹{Math.round(tax * 85)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Delivery Fee</span>
@@ -204,14 +204,14 @@ const Checkout = () => {
                     {deliveryFee === 0 ? (
                       <span className="text-green-600 font-semibold">Free</span>
                     ) : (
-                      `$${deliveryFee.toFixed(2)}`
+                      `₹${Math.round(deliveryFee * 85)}`
                     )}
                   </span>
                 </div>
                 <div className="h-px bg-gray-250 my-1"></div>
                 <div className="flex justify-between text-base font-bold text-gray-900 pt-1">
                   <span>Total Due</span>
-                  <span className="text-primary-500">${total.toFixed(2)}</span>
+                  <span className="text-primary-500">₹{Math.round(total * 85)}</span>
                 </div>
               </div>
             </div>
@@ -299,7 +299,7 @@ const MockPaymentForm = ({ amount, onSubmit }) => {
         {submitting ? (
           <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white"></div>
         ) : (
-          `Pay $${amount.toFixed(2)} (Sandbox)`
+          `Pay ₹${Math.round(amount * 85)} (Sandbox)`
         )}
       </button>
     </form>
@@ -365,7 +365,7 @@ const StripeCardForm = ({ amount, onSubmit, onError }) => {
         {submitting ? (
           <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white"></div>
         ) : (
-          `Pay $${amount.toFixed(2)}`
+          `Pay ₹${Math.round(amount * 85)}`
         )}
       </button>
     </form>

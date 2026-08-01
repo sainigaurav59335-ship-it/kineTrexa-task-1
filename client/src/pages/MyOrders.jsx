@@ -86,7 +86,7 @@ const MyOrders = () => {
                           {new Date(order.createdAt).toLocaleDateString()}
                         </span>
                         <span className="flex items-center gap-1 font-semibold text-primary-650">
-                          ${order.totalAmount.toFixed(2)}
+                          ₹{Math.round(order.totalAmount * 85)}
                         </span>
                       </div>
                     </div>
